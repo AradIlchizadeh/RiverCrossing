@@ -1,6 +1,10 @@
 package Models;
 
+import Core.Config;
+import Interfaces.IFactory;
+
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class Node {
@@ -9,24 +13,25 @@ public class Node {
 
 
     public Node(boolean[] state, Node fatherNode) {
-        m_state = state.clone();
+        m_state = state;
         m_fatherNode = fatherNode;
     }
 
     public boolean[] getState() {
-        return m_state.clone();
+        return m_state;
     }
 
     public Node getFatherNode() {
         return m_fatherNode;
     }
 
-    public String toString() {
-        ArrayList<String> membersName = new ArrayList<>(List.of("father", "mother", "boy1", "boy2", "girl1", "girl2", "boat"));
+    //---[creating string form for printing result]---
+    public String toString(){
+        ArrayList<String> membersName = Config.membersName;
         ArrayList<String> onLeft = new ArrayList<>();
         ArrayList<String> onRight = new ArrayList<>();
 
-        for (int i = 0; i < 7; i++) {
+        for (int i = 0; i < Config.membersCount; i++) {
             if (m_state[i]) {
                 onRight.add(membersName.get(i));
             } else {
@@ -37,11 +42,11 @@ public class Node {
         return "Left : " + onLeft + "Right: " + onRight;
 
     }
-
+    //---[converting array to num]---
     public int toNumber() {
         int number = 0;
 
-        for (int i = 0; i < m_state.length; i++) {
+        for (int i = 0; i < Config.membersCount; i++) {
             if (m_state[i]) {
                 number |= (1 << i);
             }
@@ -49,9 +54,17 @@ public class Node {
 
         return number;
     }
+    //---[bool for checking other nodes]---
+    public boolean equals(Node other){
+        if(Arrays.equals(other.getState(), this.getState())){
+            return true;
+        }
+        return false;
+    }
+
 
 
     public Node Clone() {
-        return new Node(m_state,m_fatherNode);
+        return IFactory.createNode(m_state, m_fatherNode);
     }
 }
