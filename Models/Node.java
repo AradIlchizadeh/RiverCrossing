@@ -67,7 +67,7 @@ public class Node implements INode{
         return number;
     }
     //---[bool for checking other nodes]---
-    public boolean equals(Node other){
+    public boolean equals(INode other){
         if(Arrays.equals(other.getState(), this.getState())){
             return true;
         }

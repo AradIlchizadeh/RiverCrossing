@@ -2,24 +2,26 @@ package Utilities;
 
 import Core.Config;
 import Interfaces.INode;
+import Interfaces.INodeSearch;
+import Interfaces.ISearchAlgorithm;
 import Models.Node;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class SearchAlgorithm {
-    private ArrayList<Node> unexpandedNodes; //TODO use interface instead of Node
-    private ArrayList<Node> expandedNodes;
+public class SearchAlgorithm implements ISearchAlgorithm {
+    private ArrayList<INodeSearch> unexpandedNodes;
+    private ArrayList<INodeSearch> expandedNodes;
 
     public SearchAlgorithm() {
         unexpandedNodes = new ArrayList<>();
         expandedNodes = new ArrayList<>();
     }
 
-    public Node search(Node starterNode) {
+    public INodeSearch search(INodeSearch starterNode) {
 
         unexpandedNodes.add(starterNode);
-        Node target;
+        INodeSearch target;
         while(!unexpandedNodes.isEmpty()) {
 
             target = unexpandedNodes.getLast();
@@ -51,8 +53,8 @@ public class SearchAlgorithm {
     return null;
 }
 
-    public ArrayList<Node> generateChildren(Node node) { //TODO method must be private
-        ArrayList<Node> children = new ArrayList<>();// TODO remove children array and work with unexpanded
+    private ArrayList<INodeSearch> generateChildren(INodeSearch node) {
+        ArrayList<INodeSearch> children = new ArrayList<>();// TODO remove children array and work with unexpanded
         boolean boatSide = node.getState()[Config.membersCount - 1]; //TODO "Config.membersCount - 1" index is hard to undrstanding, fix it
         ArrayList<Integer> candidates = new ArrayList<>();
 
@@ -84,7 +86,7 @@ public class SearchAlgorithm {
         return children;
     }
 
-    public Node move(Node node, int index1, int index2) {
+    private INodeSearch move(INodeSearch node, int index1, int index2) {
         boolean[] state = Arrays.copyOf(node.getState(), node.getState().length);
 
         state[Config.membersCount - 1] = !state[Config.membersCount - 1];
@@ -94,10 +96,10 @@ public class SearchAlgorithm {
             state[index2] = !state[index2];
         }
 
-        return new Node(state, node); //TODO dont use new 
+        return node;
     }
 
-    private boolean isValid(INode node){ //TODO set name for indexs in config or with enums
+    private boolean isValid(INodeSearch node){ //TODO set name for indexs in config or with enums
 
         boolean[] state = node.getState();
         
@@ -111,7 +113,7 @@ public class SearchAlgorithm {
         
     }
 
-    private boolean isGoal(INode node){
+    private boolean isGoal(INodeSearch node){
         if (node.toNumber() == 127)
             return true;
         return false;

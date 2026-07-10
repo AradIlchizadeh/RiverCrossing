@@ -1,43 +1,44 @@
 package Utilities;
 
+import Interfaces.*;
 import Models.Node;
 
-public class Print {
+public class Print implements IPrint {
 
-    private static int count = 1;
+    private int transferIndex = 1;
 
-    public static void print(){
+    public void print(){
 
-        Initializer initializer = new Initializer();//TODO use Factory instead of New
-        Node starterNode = initializer.createStarterNode();
+        Initializer initializer = IFactory.createInitializer();
+        INodePrint starterNode = (INodePrint) initializer.createStarterNode();
 
-        SearchAlgorithm searchAlgorithm = new SearchAlgorithm();//TODO use Factory instead of New
-        Node resultNode = searchAlgorithm.search(starterNode);
+        ISearchAlgorithm searchAlgorithm = IFactory.createSearchAlgorithm();
+        INodePrint resultNode = (INodePrint) searchAlgorithm.search((INodeSearch) starterNode);
 
         if (resultNode == null) {
             System.out.println("No solution found.");
             return;
         }
 
-        count = 1;
+        transferIndex = 1;
         showPath(resultNode);
 
     }
 
-    public static void show(Node node){ //TODO use interface instead of Node
+    private void show(INodePrint node){
         System.out.println("**************************************");
-        System.out.println("Transfer index: " + count + '\n');
+        System.out.println("Transfer index: " + transferIndex + '\n');
         System.out.println(node.toString() + '\n');
     }
 
-    public static void showPath(Node node) { //TODO use interface instead of Node
+    private void showPath(INodePrint node) {
         if (node == null){
             return;
         }
 
-        showPath(node.getFatherNode());
+        showPath((INodePrint) node.getFatherNode());
         show(node);
-        count++;
+        transferIndex++;
 
     }
 
