@@ -28,19 +28,30 @@ public class Node implements INode{
 
     //---[creating string form for printing result]---
     public String toString(){
-        ArrayList<String> membersName = Config.membersName;
-        ArrayList<String> onLeft = new ArrayList<>();
-        ArrayList<String> onRight = new ArrayList<>();
+        int boatIndex = m_state.length - 1;
+        String result = "Region 1:\n\n";
 
-        for (int i = 0; i < Config.membersCount; i++) {
-            if (m_state[i]) {
-                onRight.add(membersName.get(i));
-            } else {
-                onLeft.add(membersName.get(i));
+        for (int i = 0; i < boatIndex; i++) {
+            if (!m_state[i]) {
+                result = result + "   " + Config.membersName.get(i) + "\n";
             }
         }
 
-        return "Left : " + onLeft + "Right: " + onRight;
+        result += "\n Region 2:\n\n";
+
+        for (int i = 0; i < boatIndex; i++) {
+            if (m_state[i]) {
+                result = result + "   " + Config.membersName.get(i) + "\n";
+            }
+        }
+
+        if(m_state[boatIndex]){
+            result = result + "\n boat location ---> \t Region2";
+        }
+        else
+            result = result + "\n boat location ---> \t Region1";
+
+        return result;
 
     }
     //---[converting array to num]---
