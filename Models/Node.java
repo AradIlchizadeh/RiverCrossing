@@ -2,12 +2,13 @@ package Models;
 
 import Core.Config;
 import Interfaces.IFactory;
+import Interfaces.INode;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class Node {
+public class Node implements INode{
     private boolean[] m_state;
     private Node m_fatherNode;
 
