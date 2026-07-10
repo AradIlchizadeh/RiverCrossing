@@ -16,7 +16,42 @@ public class SearchAlgorithm {
         expandedNodes = new ArrayList<>();
     }
 
-    public ArrayList<Node> generateChildren(Node node) {
+    public Node search(Node starterNode) {
+
+        unexpandedNodes.add(starterNode);
+        Node target;
+        while(!unexpandedNodes.isEmpty()) {
+
+            target = unexpandedNodes.getLast();
+            unexpandedNodes.removeLast();
+            
+            if(isGoal(target))
+                return target;
+
+            if(!isValid(target))
+                continue;
+
+            boolean isRepeatative = false;
+            for(int i = 0; i < expandedNodes.size(); i++){
+
+                if(target.equals(expandedNodes.get(i))){
+
+                    isRepeatative = true;
+                    break;
+                }
+            }
+
+            if(!isRepeatative){
+                expandedNodes.add(target);
+                generateChildren(target); //TODO add the children to unexpandedNodes in generateChildren method
+            }
+            
+    }
+
+    return null;
+}
+
+    public ArrayList<Node> generateChildren(Node node) { //TODO method must be private
         ArrayList<Node> children = new ArrayList<>();// TODO remove children array and work with unexpanded
         boolean boatSide = node.getState()[Config.membersCount - 1]; //TODO "Config.membersCount - 1" index is hard to undrstanding, fix it
         ArrayList<Integer> candidates = new ArrayList<>();
@@ -82,4 +117,36 @@ public class SearchAlgorithm {
         return false;
     }
 }
-// you can add "todo" any where of code but dont solve them!
+// you can add "todo" any where of code but dont solve them! 
+
+
+// //public Node search(Node starterNode) {
+
+//         unexpandedNodes.add(starterNode);
+
+//         while(!unexpandedNodes.isEmpty()) {
+//             ArrayList<Node> children = generateChildren(unexpandedNodes.getLast());
+//             for(int i = 0; i < children.size(); i++) {
+//                 if(isGoal(children.get(i)))
+//                     return children.get(i);
+
+//                 if(isValid(children.get(i))){
+//                     boolean isRepeatative = false;
+//                     for(int j = 0; j < expandedNodes.size(); j++){
+//                         if(expandedNodes.get(j).equals(children.get(i)))
+//                             isRepeatative = true;
+//                     }
+//                     for(int j = 0; j < unexpandedNodes.size(); j++){
+//                         if(unexpandedNodes.get(j).equals(children.get(i)))
+//                             isRepeatative = true;
+//                     }
+//                     if(!isRepeatative)
+//                         unexpandedNodes.add(children.get(i));
+//                 }
+//             }
+//             expandedNodes.add(unexpandedNodes.getLast());
+//             unexpandedNodes.removeLast();
+//         }
+        
+//         return null;
+//     }
