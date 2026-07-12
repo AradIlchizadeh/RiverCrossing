@@ -1,5 +1,5 @@
 package Interfaces;
 
 public interface IPrint {
-    public void print();
+    public void print(INode resultNode);
 }

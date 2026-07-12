@@ -4,9 +4,11 @@ import Core.Config;
 import Interfaces.IFactory;
 import Interfaces.INode;
 import Interfaces.IRuleChecker;
+import Interfaces.IStateTransition;
+
 import java.util.ArrayList;
 
-public class StateTransition {
+public class StateTransition implements IStateTransition {
 
     public ArrayList<INode> generateChildren(INode node, IRuleChecker ruleChecker) {
         ArrayList<INode> children = new ArrayList<>();
@@ -20,9 +22,9 @@ public class StateTransition {
     }
 
     private ArrayList<INode> move(INode node, int index) {
-        boolean[] state = node.getState();
         ArrayList<INode> children = new ArrayList<>();
         for (int i = 0; i < Config.passengerCount; i++) {
+            boolean[] state = node.getState();
             if (node.getState()[i] == node.getState()[index]) {
                 state[Config.boatIndex] = !state[Config.boatIndex];
                 state[index] = !state[index];

@@ -19,9 +19,13 @@ public class SearchAlgorithm implements ISearchAlgorithm {
     public SearchAlgorithm() {
         unexpandedNodes = new ArrayList<>();
         expandedNodes = new ArrayList<>();
+        ruleChecker = new RuleChecker();
+        stateTransition = new StateTransition();
     }
 
     public INode search(INode starterNode) {
+        unexpandedNodes.clear();
+        expandedNodes.clear();
 
         unexpandedNodes.add(starterNode);
         INode target;
@@ -46,7 +50,7 @@ public class SearchAlgorithm implements ISearchAlgorithm {
 
             if (!isRepeatative) {
                 expandedNodes.add(target);
-                stateTransition.generateChildren(target, ruleChecker);
+                unexpandedNodes.addAll(stateTransition.generateChildren(target, ruleChecker));
             }
         }
 

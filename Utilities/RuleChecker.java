@@ -13,7 +13,7 @@ public class RuleChecker implements IRuleChecker {
         if ((state[Config.fatherIndex] == state[Config.girl1Index] || state[Config.fatherIndex] == state[Config.girl2Index]) && (state[Config.fatherIndex] != state[Config.motherIndex] && state[Config.fatherIndex] != state[Config.boy1Index] && state[Config.fatherIndex] != state[Config.boy2Index]))
             return false;
 
-        if ((state[Config.motherIndex] == state[Config.boy1Index] || state[Config.boy2Index] == state[3]) && (state[Config.motherIndex] != state[Config.fatherIndex] && state[Config.motherIndex] != state[Config.girl1Index] && state[Config.motherIndex] != state[Config.boy2Index]))
+        if ((state[Config.motherIndex] == state[Config.boy1Index] || state[Config.motherIndex] == state[Config.boy2Index]) && (state[Config.motherIndex] != state[Config.fatherIndex] && state[Config.motherIndex] != state[Config.girl1Index] && state[Config.motherIndex] != state[Config.girl2Index]))
             return false;
 
         return true;

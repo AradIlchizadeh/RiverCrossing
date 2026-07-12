@@ -1,7 +1,7 @@
 package Interfaces;
 
+import Core.Config;
 import Models.Node;
-import Utilities.Initializer;
 import Utilities.Print;
 import Utilities.SearchAlgorithm;
 
@@ -11,15 +11,16 @@ public interface IFactory {
         return new Node(state, fatherNode);
     }
 
-    public static Initializer createInitializer(){
-        return new Initializer();
+    public static Node createStarterNode() {
+        boolean[] state = new boolean[Config.itemsCount];
+        return IFactory.createNode(state, null);
     }
 
-    public static SearchAlgorithm createSearchAlgorithm(){
+    public static ISearchAlgorithm createSearchAlgorithm(){
         return new SearchAlgorithm();
     }
 
-    public static Print createPrint(){
+    public static IPrint createPrint(){
         return new Print();
     }
 
