@@ -73,8 +73,8 @@ public class Node implements INode {
         return false;
     }
 
-    @Override
+    /*@Override
     public Node clone() {
         return IFactory.createNode(m_state, m_fatherNode);
-    }
+    }*/
 }

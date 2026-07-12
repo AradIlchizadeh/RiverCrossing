@@ -1,6 +1,8 @@
 package Interfaces;
 
+import java.util.ArrayList;
+
 public interface ISearchAlgorithm {
 
-    public INode search(INode starterNode);
+    public ArrayList<INode> search(INode starterNode);
 }
