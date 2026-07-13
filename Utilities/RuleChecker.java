@@ -20,7 +20,7 @@ public class RuleChecker implements IRuleChecker {
     }
 
     public boolean isGoal(INode node) {
-        if (node.toNumber() == Config.goalNumber)
+        if (node.formatter().toNumber() == Config.goalNumber)
             return true;
         return false;
     }

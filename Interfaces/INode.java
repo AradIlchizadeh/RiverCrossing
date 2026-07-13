@@ -9,7 +9,6 @@ public interface INode {
 
     public boolean equals(INode targetNode);
 
-    public String toString();
+    public INodeFormatter formatter();
 
-    public int toNumber();
 }

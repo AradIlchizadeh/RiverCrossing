@@ -2,10 +2,7 @@ package Interfaces;
 
 import Core.Config;
 import Models.Node;
-import Utilities.Print;
-import Utilities.RuleChecker;
-import Utilities.SearchAlgorithm;
-import Utilities.StateTransition;
+import Utilities.*;
 
 public interface IFactory {
 
@@ -29,5 +26,7 @@ public interface IFactory {
     public static IStateTransition createStateTransition(){return new StateTransition();}
 
     public static IRuleChecker createRuleChecker(){return new RuleChecker();}
+
+    public static INodeFormatter createNodeFormatter(boolean[] state){return new NodeFormatter(state);}
 
 }

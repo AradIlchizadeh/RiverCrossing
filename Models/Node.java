@@ -3,6 +3,7 @@ package Models;
 import Core.Config;
 import Interfaces.IFactory;
 import Interfaces.INode;
+import Interfaces.INodeFormatter;
 
 import java.util.Arrays;
 
@@ -10,11 +11,13 @@ public class Node implements INode {
 
     private boolean[] m_state;
     private INode m_fatherNode;
+    private INodeFormatter m_formatter;
 
 
     public Node(boolean[] state, INode fatherNode) {
         m_state = state;
         m_fatherNode = fatherNode;
+        m_formatter = IFactory.createNodeFormatter(m_state);
     }
 
     public boolean[] getState() {
@@ -25,45 +28,8 @@ public class Node implements INode {
         return m_fatherNode;
     }
 
-    //---[creating string form for printing result]---
-    public String toString() {
-        int boatIndex = m_state.length - 1;
-        String result = "Region 1:\n\n";
-
-        for (int i = 0; i < boatIndex; i++) {
-            if (!m_state[i]) {
-                result = result + "   " + Config.membersName.get(i) + "\n";
-            }
-        }
-
-        result += "\n Region 2:\n\n";
-
-        for (int i = 0; i < boatIndex; i++) {
-            if (m_state[i]) {
-                result = result + "   " + Config.membersName.get(i) + "\n";
-            }
-        }
-
-        if (m_state[boatIndex]) {
-            result = result + "\n boat location ---> \t Region2";
-        } else
-            result = result + "\n boat location ---> \t Region1";
-
-        return result;
-
-    }
-
-    //---[converting array to num]---
-    public int toNumber() {
-        int number = 0;
-
-        for (int i = 0; i < Config.itemsCount; i++) {
-            if (m_state[i]) {
-                number |= (1 << i);
-            }
-        }
-
-        return number;
+    public INodeFormatter formatter() {
+        return m_formatter;
     }
 
     //---[bool for checking other nodes]---

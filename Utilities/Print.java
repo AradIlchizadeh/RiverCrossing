@@ -28,7 +28,7 @@ public class Print implements IPrint {
     private void show(INode node) {
         System.out.println("**************************************");
         System.out.println("Transfer index: " + transferIndex + '\n');
-        System.out.println(node.toString() + '\n');
+        System.out.println(node.formatter().toString() + '\n');
     }
 
     private void showPath(INode node) {
