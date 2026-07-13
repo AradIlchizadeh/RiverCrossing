@@ -7,6 +7,7 @@ import Interfaces.INode;
 import java.util.Arrays;
 
 public class Node implements INode {
+
     private boolean[] m_state;
     private INode m_fatherNode;
 
@@ -73,8 +74,4 @@ public class Node implements INode {
         return false;
     }
 
-    /*@Override
-    public Node clone() {
-        return IFactory.createNode(m_state, m_fatherNode);
-    }*/
 }

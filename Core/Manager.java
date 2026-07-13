@@ -9,37 +9,18 @@ public class Manager {
         ISearchAlgorithm searchAlgorithm = IFactory.createSearchAlgorithm();
         IPrint print = IFactory.createPrint();
 
-        // پیدا کردن همه مسیرها
         ArrayList<INode> allResults = searchAlgorithm.search(starterNode);
 
         if (allResults == null || allResults.isEmpty()) {
-            System.out.println("هیچ مسیری پیدا نشد!");
+            System.out.println("no solution found!");
             return;
         }
 
-        // پیدا کردن کوتاه‌ترین مسیر از بین تمام نتایج
-        INode bestPath = allResults.get(0);
-        int minSteps = countSteps(bestPath);
-
         for (INode path : allResults) {
-            int currentSteps = countSteps(path);
-            if (currentSteps < minSteps) {
-                minSteps = currentSteps;
-                bestPath = path;
-            }
+            print.print(path);
+            System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
         }
-
-        // چاپ فقط بهترین مسیر
-        print.print(bestPath);
-    }
-
-    private static int countSteps(INode node) {
-        int steps = 0;
-        while (node.getFatherNode() != null) {
-            steps++;
-            node = node.getFatherNode();
-        }
-        return steps;
+        System.out.println(allResults.size());
     }
 }
 

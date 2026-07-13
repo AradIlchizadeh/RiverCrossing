@@ -8,12 +8,8 @@ public class Print implements IPrint {
     private int transferIndex = 1;
 
     public void print(INode resultNode) {
-        transferIndex = 1;
-        if (resultNode == null) {
-            System.out.println("No solution found.");
-            return;
-        }
 
+        transferIndex = 1;
         showPath(resultNode);
     }
 

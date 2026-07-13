@@ -3,11 +3,13 @@ package Interfaces;
 import Core.Config;
 import Models.Node;
 import Utilities.Print;
+import Utilities.RuleChecker;
 import Utilities.SearchAlgorithm;
+import Utilities.StateTransition;
 
 public interface IFactory {
 
-    public static Node createNode(boolean[] state, INode fatherNode){
+    public static Node createNode(boolean[] state, INode fatherNode) {
         return new Node(state, fatherNode);
     }
 
@@ -16,12 +18,16 @@ public interface IFactory {
         return IFactory.createNode(state, null);
     }
 
-    public static ISearchAlgorithm createSearchAlgorithm(){
+    public static ISearchAlgorithm createSearchAlgorithm() {
         return new SearchAlgorithm();
     }
 
-    public static IPrint createPrint(){
+    public static IPrint createPrint() {
         return new Print();
     }
+
+    public static IStateTransition createStateTransition(){return new StateTransition();}
+
+    public static IRuleChecker createRuleChecker(){return new RuleChecker();}
 
 }
