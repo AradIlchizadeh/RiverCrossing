@@ -11,16 +11,8 @@ public class Manager {
 
         ArrayList<INode> allResults = searchAlgorithm.search(starterNode);
 
-        if (allResults == null || allResults.isEmpty()) {
-            System.out.println("no solution found!");
-            return;
-        }
+        print.print(allResults);
 
-        for (INode path : allResults) {
-            print.print(path);
-            System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        }
-        System.out.println(allResults.size());
     }
 }
 

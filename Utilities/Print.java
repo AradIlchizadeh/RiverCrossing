@@ -3,14 +3,26 @@ package Utilities;
 import Interfaces.*;
 import Models.Node;
 
+import java.util.ArrayList;
+
 public class Print implements IPrint {
 
     private int transferIndex = 1;
 
-    public void print(INode resultNode) {
+    public void print(ArrayList<INode> allResults) {
 
-        transferIndex = 1;
-        showPath(resultNode);
+        if (allResults == null || allResults.isEmpty()) {
+            System.out.println("no solution found!");
+            return;
+        }
+
+        for (INode path : allResults) {
+            transferIndex = 1;
+            showPath(path);
+            System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+        }
+
+        System.out.println(allResults.size());
     }
 
     private void show(INode node) {
