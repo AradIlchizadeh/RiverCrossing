@@ -3,7 +3,6 @@ package Utilities;
 import Interfaces.*;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class SearchAlgorithm implements ISearchAlgorithm {
 

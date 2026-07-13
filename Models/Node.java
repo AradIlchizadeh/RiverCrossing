@@ -1,6 +1,5 @@
 package Models;
 
-import Core.Config;
 import Interfaces.IFactory;
 import Interfaces.INode;
 import Interfaces.INodeFormatter;

@@ -1,5 +1,4 @@
 package Interfaces;
-import Models.Node;
 
 public interface INode {
 

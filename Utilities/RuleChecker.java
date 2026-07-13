@@ -10,13 +10,20 @@ public class RuleChecker implements IRuleChecker {
 
         boolean[] state = node.getState();
 
-        if ((state[Config.fatherIndex] == state[Config.girl1Index] || state[Config.fatherIndex] == state[Config.girl2Index]) && (state[Config.fatherIndex] != state[Config.motherIndex] && state[Config.fatherIndex] != state[Config.boy1Index] && state[Config.fatherIndex] != state[Config.boy2Index]))
+        if ((state[Config.fatherIndex] == state[Config.girl1Index] || state[Config.fatherIndex] == state[Config.girl2Index]) && (state[Config.fatherIndex] != state[Config.motherIndex]))
             return false;
 
-        if ((state[Config.motherIndex] == state[Config.boy1Index] || state[Config.motherIndex] == state[Config.boy2Index]) && (state[Config.motherIndex] != state[Config.fatherIndex] && state[Config.motherIndex] != state[Config.girl1Index] && state[Config.motherIndex] != state[Config.girl2Index]))
+        if ((state[Config.motherIndex] == state[Config.boy1Index] || state[Config.motherIndex] == state[Config.boy2Index]) && (state[Config.fatherIndex] != state[Config.motherIndex]))
             return false;
 
-        return true;
+        if ((state[Config.thiefIndex] == state[Config.policeIndex]) || 
+                ((state[Config.thiefIndex] != state[Config.boy1Index]) && (state[Config.thiefIndex] != state[Config.boy2Index]) && 
+                 (state[Config.thiefIndex] != state[Config.girl1Index]) && (state[Config.thiefIndex] != state[Config.girl2Index]) && 
+                 (state[Config.thiefIndex] != state[Config.motherIndex]) && (state[Config.thiefIndex] != state[Config.fatherIndex])))
+            return true;
+
+        return false;
+        
     }
 
     public boolean isGoal(INode node) {
@@ -26,7 +33,7 @@ public class RuleChecker implements IRuleChecker {
     }
 
     public boolean isBoatDriver(int index) {
-        if (index == Config.fatherIndex || index == Config.motherIndex)
+        if (index == Config.fatherIndex || index == Config.motherIndex || index == Config.policeIndex)
             return true;
         return false;
     }
