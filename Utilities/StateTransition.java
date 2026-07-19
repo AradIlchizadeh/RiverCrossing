@@ -10,19 +10,20 @@ import java.util.ArrayList;
 
 public class StateTransition implements IStateTransition {
 
+
     public ArrayList<INode> generateChildren(INode node, IRuleChecker ruleChecker) {
         ArrayList<INode> children = new ArrayList<>();
         boolean[] state = node.getState();
         for (int i = 0; i < Config.passengerCount; i++) {
             if (ruleChecker.isBoatDriver(i) && state[i] == state[Config.boatIndex]) {
-                children.addAll(move(node, i));
+                move(children, node, i);
             }
         }
         return children;
     }
 
-    private ArrayList<INode> move(INode node, int index) {
-        ArrayList<INode> children = new ArrayList<>();
+    private void move(ArrayList<INode> children, INode node, int index) {
+
         for (int i = 0; i < Config.passengerCount; i++) {
             boolean[] state = node.getState();
             if (node.getState()[i] == node.getState()[index]) {
@@ -32,6 +33,5 @@ public class StateTransition implements IStateTransition {
                 children.add(IFactory.createNode(state, node));
             }
         }
-        return children;
     }
 }

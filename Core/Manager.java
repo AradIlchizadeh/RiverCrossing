@@ -12,7 +12,6 @@ public class Manager {
         ArrayList<INode> allResults = searchAlgorithm.search(starterNode);
 
         print.print(allResults);
-
     }
 }
 

@@ -1,5 +1,6 @@
 package Models;
 
+import Core.Config;
 import Interfaces.IFactory;
 import Interfaces.INode;
 import Interfaces.INodeFormatter;
@@ -14,7 +15,7 @@ public class Node implements INode {
 
 
     public Node(boolean[] state, INode fatherNode) {
-        m_state = state;
+        m_state = state.clone();
         m_fatherNode = fatherNode;
         m_formatter = IFactory.createNodeFormatter(m_state);
     }
@@ -32,11 +33,12 @@ public class Node implements INode {
     }
 
     //---[bool for checking other nodes]---
-    public boolean equals(INode other) {
-        if (Arrays.equals(other.getState(), this.getState())) {
-            return true;
-        }
-        return false;
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Node other = (Node) obj;
+        return Arrays.equals(this.m_state, other.m_state);
     }
 
 }

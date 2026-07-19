@@ -3,6 +3,7 @@ package Utilities;
 import Interfaces.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class SearchAlgorithm implements ISearchAlgorithm {
 
@@ -10,12 +11,14 @@ public class SearchAlgorithm implements ISearchAlgorithm {
     private ArrayList<INode> expandedNodes;
     private IRuleChecker ruleChecker;
     private IStateTransition stateTransition;
+    private IDepthPolicy depthPolicy;
 
     public SearchAlgorithm() {
         unexpandedNodes = new ArrayList<>();
         expandedNodes = new ArrayList<>();
         ruleChecker = IFactory.createRuleChecker();
         stateTransition = IFactory.createStateTransition();
+        depthPolicy = IFactory.createDepthPolicy();
     }
 
     public ArrayList<INode> search(INode starterNode) {
@@ -28,7 +31,7 @@ public class SearchAlgorithm implements ISearchAlgorithm {
         while (!unexpandedNodes.isEmpty()) {
             INode current = unexpandedNodes.remove(0);
 
-            int currentDepth = calculateDepth(current);
+            int currentDepth = depthPolicy.calculateDepth(current);
 
             if (currentDepth > minDepth) {
                 break;
@@ -41,7 +44,7 @@ public class SearchAlgorithm implements ISearchAlgorithm {
                 continue;
             }
 
-            if (isAlreadySeenInBetterDepth(expandedNodes, current)) {
+            if (depthPolicy.isAlreadySeenInBetterDepth(expandedNodes, current)) {
                 continue;
             }
             expandedNodes.add(current);
@@ -58,31 +61,4 @@ public class SearchAlgorithm implements ISearchAlgorithm {
         }
         return goals;
     }
-
-
-    private int calculateDepth(INode node) {
-        int depth = 0;
-        while (node.getFatherNode() != null) {
-            depth++;
-            node = node.getFatherNode();
-        }
-        return depth;
-    }
-
-    private boolean isAlreadySeenInBetterDepth(ArrayList<INode> expanded, INode current) {
-        for (INode seen : expanded) {
-
-            if (current.equals(seen)) {
-                //seen in less depth
-                if (calculateDepth(seen) < calculateDepth(current)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
 }
-
-
-
-

@@ -27,14 +27,10 @@ public class RuleChecker implements IRuleChecker {
     }
 
     public boolean isGoal(INode node) {
-        if (node.formatter().toNumber() == Config.goalNumber)
-            return true;
-        return false;
+        return (node.formatter().toNumber() == Config.goalNumber);
     }
 
     public boolean isBoatDriver(int index) {
-        if (index == Config.fatherIndex || index == Config.motherIndex || index == Config.policeIndex)
-            return true;
-        return false;
+        return (index == Config.fatherIndex || index == Config.motherIndex || index == Config.policeIndex);
     }
 }

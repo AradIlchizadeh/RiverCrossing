@@ -1,4 +1,5 @@
 package Interfaces;
+import Models.Node;
 
 public interface INode {
 
@@ -6,7 +7,7 @@ public interface INode {
 
     public INode getFatherNode();
 
-    public boolean equals(INode targetNode);
+    public boolean equals(Object obj);
 
     public INodeFormatter formatter();
 

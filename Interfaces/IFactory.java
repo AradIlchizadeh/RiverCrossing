@@ -29,4 +29,8 @@ public interface IFactory {
 
     public static INodeFormatter createNodeFormatter(boolean[] state){return new NodeFormatter(state);}
 
+    public static IDepthPolicy createDepthPolicy() {
+        return new DepthPolicy();
+    }
+
 }

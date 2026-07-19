@@ -1,41 +1,42 @@
-
 package Utilities;
 
 import Core.Config;
 import Interfaces.INodeFormatter;
+
+import java.util.ArrayList;
 
 public class NodeFormatter implements INodeFormatter {
 
     private boolean[] m_state;
 
     public NodeFormatter(boolean[] state) {
-       m_state = state;
+        m_state = state;
     }
 
     //---[creating string form for printing result]---
     public String toString() {
-        String result = "Region 1:\n\n";
+        StringBuilder result = new StringBuilder("Region 1:\n\n");
 
         for (int i = 0; i < Config.boatIndex; i++) {
             if (!m_state[i]) {
-                result = result + "   " + Config.membersName.get(i) + "\n";
+                result.append("   ").append(Config.itemNames.get(i)).append("\n");
             }
         }
 
-        result += "\n Region 2:\n\n";
+        result.append("\n Region 2:\n\n");
 
         for (int i = 0; i < Config.boatIndex; i++) {
             if (m_state[i]) {
-                result = result + "   " + Config.membersName.get(i) + "\n";
+                result.append("   ").append(Config.itemNames.get(i)).append("\n");
             }
         }
 
         if (m_state[Config.boatIndex]) {
-            result = result + "\n boat location ---> \t Region2";
+            result.append("\n boat location ---> \t Region2");
         } else
-            result = result + "\n boat location ---> \t Region1";
+            result.append("\n boat location ---> \t Region1");
 
-        return result;
+        return result.toString();
 
     }
 
@@ -51,7 +52,5 @@ public class NodeFormatter implements INodeFormatter {
 
         return number;
     }
-
-
 
 }
