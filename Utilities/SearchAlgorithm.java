@@ -29,28 +29,29 @@ public class SearchAlgorithm implements ISearchAlgorithm {
         unexpandedNodes.add(starterNode);
 
         while (!unexpandedNodes.isEmpty()) {
-            INode current = unexpandedNodes.remove(0);
+            INode currentNode = unexpandedNodes.remove(0);
 
-            int currentDepth = depthPolicy.calculateDepth(current);
+            int currentDepth = depthPolicy.calculateDepth(currentNode);
 
             if (currentDepth > minDepth) {
                 break;
             }
 
 
-            if (ruleChecker.isGoal(current)) {
-                goals.add(current);
+            if (ruleChecker.isGoal(currentNode)) {
+                goals.add(currentNode);
                 minDepth = currentDepth;
                 continue;
             }
 
-            if (depthPolicy.isAlreadySeenInBetterDepth(expandedNodes, current)) {
+            if (depthPolicy.isAlreadySeenInBetterDepth(expandedNodes, currentNode)) {
                 continue;
             }
-            expandedNodes.add(current);
+            expandedNodes.add(currentNode);
 
-
-            ArrayList<INode> children = stateTransition.generateChildren(current, ruleChecker);
+            //---[generating children]---
+            ArrayList<INode> children = stateTransition.generateChildren(currentNode, ruleChecker);
+            //---[checking children if they were valid add them to unexpanded]---
             if (children != null) {
                 for (INode child : children) {
                     if (ruleChecker.isValid(child)) {

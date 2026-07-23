@@ -14,6 +14,7 @@ public class NodeFormatter implements INodeFormatter {
     }
 
     //---[creating string form for printing result]---
+    @Override
     public String toString() {
         StringBuilder result = new StringBuilder("Region 1:\n\n");
 

@@ -10,10 +10,12 @@ public class RuleChecker implements IRuleChecker {
 
         boolean[] state = node.getState();
 
-        if ((state[Config.fatherIndex] == state[Config.girl1Index] || state[Config.fatherIndex] == state[Config.girl2Index]) && (state[Config.fatherIndex] != state[Config.motherIndex]))
+        if ((state[Config.fatherIndex] == state[Config.girl1Index] ||
+                state[Config.fatherIndex] == state[Config.girl2Index]) && (state[Config.fatherIndex] != state[Config.motherIndex]))
             return false;
 
-        if ((state[Config.motherIndex] == state[Config.boy1Index] || state[Config.motherIndex] == state[Config.boy2Index]) && (state[Config.fatherIndex] != state[Config.motherIndex]))
+        if ((state[Config.motherIndex] == state[Config.boy1Index] ||
+                state[Config.motherIndex] == state[Config.boy2Index]) && (state[Config.fatherIndex] != state[Config.motherIndex]))
             return false;
 
         if ((state[Config.thiefIndex] == state[Config.policeIndex]) || 
